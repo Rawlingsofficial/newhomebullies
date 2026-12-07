@@ -77,7 +77,7 @@ export function PuppyForm({ puppy }: { puppy?: Puppy }) {
       <FormError message={state?.error} />
       <div className="flex items-center gap-3">
         <SaveButton>{puppy ? "Save changes" : "Add puppy"}</SaveButton>
-        <Link href="/admin" className="btn text-muted hover:text-ink">Cancel</Link>
+        <Link href="/admin/puppies" className="btn text-muted hover:text-ink">Cancel</Link>
       </div>
     </form>
   );
@@ -113,7 +113,7 @@ export function ParentForm({ parent }: { parent?: Parent }) {
       <FormError message={state?.error} />
       <div className="flex items-center gap-3">
         <SaveButton>{parent ? "Save changes" : "Add parent"}</SaveButton>
-        <Link href="/admin" className="btn text-muted hover:text-ink">Cancel</Link>
+        <Link href="/admin/parents" className="btn text-muted hover:text-ink">Cancel</Link>
       </div>
     </form>
   );
@@ -171,7 +171,7 @@ export function ReviewForm({ review }: { review?: Review }) {
       <FormError message={state?.error} />
       <div className="flex items-center gap-3">
         <SaveButton>{review ? "Save changes" : "Add review"}</SaveButton>
-        <Link href="/admin" className="btn text-muted hover:text-ink">Cancel</Link>
+        <Link href="/admin/reviews" className="btn text-muted hover:text-ink">Cancel</Link>
       </div>
     </form>
   );

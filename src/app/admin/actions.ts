@@ -74,7 +74,7 @@ export async function savePuppy(_prev: FormState, fd: FormData): Promise<FormSta
   if (before) await deleteImages(before.photos.filter((u) => !puppy.photos.includes(u)));
 
   updateTag(SITE_TAG);
-  redirect("/admin?saved=puppy");
+  redirect("/admin/puppies?saved=puppy");
 }
 
 export async function deletePuppy(fd: FormData) {
@@ -85,7 +85,7 @@ export async function deletePuppy(fd: FormData) {
   await store.deletePuppy(id);
   if (before) await deleteImages(before.photos);
   updateTag(SITE_TAG);
-  redirect("/admin?saved=deleted");
+  redirect("/admin/puppies?saved=deleted");
 }
 
 // ----------------------------------------------------------- Parents ---
@@ -116,7 +116,7 @@ export async function saveParent(_prev: FormState, fd: FormData): Promise<FormSt
   if (before && before.photo !== photo) await deleteImages([before.photo]);
 
   updateTag(SITE_TAG);
-  redirect("/admin?saved=parent");
+  redirect("/admin/parents?saved=parent");
 }
 
 export async function deleteParent(fd: FormData) {
@@ -127,7 +127,7 @@ export async function deleteParent(fd: FormData) {
   await store.deleteParent(id);
   if (before) await deleteImages([before.photo]);
   updateTag(SITE_TAG);
-  redirect("/admin?saved=deleted");
+  redirect("/admin/parents?saved=deleted");
 }
 
 // ----------------------------------------------------------- Reviews ---
@@ -157,7 +157,7 @@ export async function saveReview(_prev: FormState, fd: FormData): Promise<FormSt
   if (before && before.photo && before.photo !== photo) await deleteImages([before.photo]);
 
   updateTag(SITE_TAG);
-  redirect("/admin?saved=review");
+  redirect("/admin/reviews?saved=review");
 }
 
 export async function deleteReview(fd: FormData) {
@@ -168,7 +168,7 @@ export async function deleteReview(fd: FormData) {
   await store.deleteReview(id);
   if (before?.photo) await deleteImages([before.photo]);
   updateTag(SITE_TAG);
-  redirect("/admin?saved=deleted");
+  redirect("/admin/reviews?saved=deleted");
 }
 
 // ---------------------------------------------------------- Settings ---
@@ -190,5 +190,5 @@ export async function deleteMessage(fd: FormData) {
   await requireAdmin();
   if (!canWrite) return;
   await store.deleteMessage(str(fd, "id"));
-  redirect("/admin#messages");
+  redirect("/admin/messages?saved=deleted");
 }

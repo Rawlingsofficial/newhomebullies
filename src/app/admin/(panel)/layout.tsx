@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { logout } from "../actions";
 import { Logo } from "@/components/Logo";
+import { AdminNavActive, AdminNavFallback } from "@/components/admin/AdminNav";
 import { canWrite, hasDatabase } from "@/lib/db";
 
 export default function PanelLayout({ children }: LayoutProps<"/admin">) {
@@ -27,6 +28,14 @@ export default function PanelLayout({ children }: LayoutProps<"/admin">) {
           </div>
         </div>
       </header>
+
+      <nav aria-label="Admin sections" className="sticky top-16 z-30 border-b border-line bg-cream/95 backdrop-blur">
+        <div className="mx-auto flex max-w-5xl overflow-x-auto px-2 [scrollbar-width:none] sm:px-5">
+          <Suspense fallback={<AdminNavFallback />}>
+            <AdminNavActive />
+          </Suspense>
+        </div>
+      </nav>
 
       {!hasDatabase && (
         <div className={canWrite ? "bg-gold/20 text-brown-800" : "bg-red-100 text-red-900"}>
