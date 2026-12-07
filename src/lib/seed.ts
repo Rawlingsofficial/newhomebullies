@@ -26,6 +26,7 @@ export const seed: SiteData = {
       sortOrder: 1,
     },
   ],
+  reviews: [],
   settings: {
     phone: "",
     location: "",

@@ -6,7 +6,7 @@ import { checkPassword, endSession, requireAdmin, startSession } from "@/lib/aut
 import { SITE_TAG } from "@/lib/data";
 import { canWrite, store } from "@/lib/db";
 import { deleteImages, isOwnPhotoUrl } from "@/lib/images";
-import type { Parent, Puppy } from "@/lib/types";
+import type { Parent, Puppy, Review } from "@/lib/types";
 
 export type FormState = { error?: string; ok?: string } | undefined;
 
@@ -126,6 +126,47 @@ export async function deleteParent(fd: FormData) {
   const before = (await store.read()).parents.find((p) => p.id === id);
   await store.deleteParent(id);
   if (before) await deleteImages([before.photo]);
+  updateTag(SITE_TAG);
+  redirect("/admin?saved=deleted");
+}
+
+// ----------------------------------------------------------- Reviews ---
+
+export async function saveReview(_prev: FormState, fd: FormData): Promise<FormState> {
+  await requireAdmin();
+  if (!canWrite) return notWritable();
+
+  const id = str(fd, "id") || crypto.randomUUID();
+  const name = str(fd, "name", 80);
+  const text = str(fd, "text", 3000);
+  if (!name) return { error: "Add the customer's name." };
+  if (!text) return { error: "Write the review." };
+
+  const before = (await store.read()).reviews.find((r) => r.id === id);
+  const photo = photosFrom(fd)[0] ?? "";
+  const review: Review = {
+    id,
+    name,
+    photo,
+    text,
+    rating: Math.min(5, Math.max(1, Number(str(fd, "rating")) || 5)),
+    sortOrder: before?.sortOrder ?? 0,
+  };
+
+  await store.saveReview(review);
+  if (before && before.photo && before.photo !== photo) await deleteImages([before.photo]);
+
+  updateTag(SITE_TAG);
+  redirect("/admin?saved=review");
+}
+
+export async function deleteReview(fd: FormData) {
+  await requireAdmin();
+  if (!canWrite) return;
+  const id = str(fd, "id");
+  const before = (await store.read()).reviews.find((r) => r.id === id);
+  await store.deleteReview(id);
+  if (before?.photo) await deleteImages([before.photo]);
   updateTag(SITE_TAG);
   redirect("/admin?saved=deleted");
 }

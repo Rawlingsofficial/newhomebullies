@@ -29,9 +29,20 @@ export type Settings = {
   location: string;
 };
 
+/** A review from a buyer, typed in by the admin. */
+export type Review = {
+  id: string;
+  name: string;
+  photo: string;
+  text: string;
+  rating: number; // 1 to 5 stars
+  sortOrder: number;
+};
+
 export type SiteData = {
   puppies: Puppy[];
   parents: Parent[];
+  reviews: Review[];
   settings: Settings;
 };
 

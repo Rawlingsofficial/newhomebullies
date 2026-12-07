@@ -4,6 +4,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { Photo } from "@/components/Photo";
 import { PostCard } from "@/components/PostCard";
 import { PuppyCard } from "@/components/PuppyCard";
+import { Stars } from "@/components/Stars";
 import { posts } from "@/content/blog";
 import {
   ArrowRight,
@@ -18,7 +19,7 @@ import {
 import { getSiteData } from "@/lib/data";
 import { CONTACT_EMAIL } from "@/lib/email";
 import { mapsHref, phoneHref } from "@/lib/format";
-import type { Parent, Settings } from "@/lib/types";
+import type { Parent, Review, Settings } from "@/lib/types";
 
 const families = [
   { src: "/images/family-1.jpg", w: 750, h: 1080 },
@@ -31,7 +32,7 @@ const families = [
 ];
 
 export default async function Home() {
-  const { puppies, parents, settings } = await getSiteData();
+  const { puppies, parents, reviews, settings } = await getSiteData();
   const listed = puppies.filter((p) => p.status !== "sold");
   const availableCount = puppies.filter((p) => p.status === "available").length;
   const tel = phoneHref(settings.phone);
@@ -260,6 +261,42 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* -------------------------------------------------- Reviews */}
+      <section id="reviews" className="grain relative overflow-hidden bg-brown-900 text-cream">
+        <div className="relative mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="eyebrow">Reviews</p>
+            <h2 className="display mt-4 text-5xl sm:text-6xl">
+              What owners <span className="text-gold-gradient">say</span>
+            </h2>
+            {reviews.length > 0 ? (
+              <div className="mt-6 flex flex-col items-center gap-2">
+                <Stars rating={Math.round(reviews.reduce((n, r) => n + r.rating, 0) / reviews.length)} />
+                <p className="text-sm text-cream/70">
+                  {(reviews.reduce((n, r) => n + r.rating, 0) / reviews.length).toFixed(1)} out of 5 from{" "}
+                  {reviews.length} {reviews.length === 1 ? "family" : "families"}
+                </p>
+              </div>
+            ) : (
+              <p className="mt-5 text-lg text-cream/70">Reviews from our puppy families will show here soon.</p>
+            )}
+          </div>
+          {reviews.length > 0 && (
+            <div
+              className={
+                reviews.length < 3
+                  ? "mx-auto mt-14 grid max-w-3xl items-start gap-6 sm:grid-cols-2 [&>*:only-child]:sm:col-span-2 [&>*:only-child]:sm:mx-auto [&>*:only-child]:sm:w-1/2"
+                  : "mt-14 columns-1 gap-6 sm:columns-2 lg:columns-3"
+              }
+            >
+              {reviews.map((r) => (
+                <ReviewCard key={r.id} review={r} />
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
       {/* ----------------------------------------------------- Blog */}
       <section className="border-t border-line bg-paper">
         <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
@@ -283,6 +320,31 @@ export default async function Home() {
       {/* -------------------------------------------------- Contact */}
       <ContactSection settings={settings} tel={tel} />
     </>
+  );
+}
+
+function ReviewCard({ review }: { review: Review }) {
+  return (
+    <figure className="mb-6 break-inside-avoid overflow-hidden rounded-3xl border border-cream/10 bg-ink/40">
+      {review.photo && (
+        <div className="relative aspect-[4/3] bg-ink">
+          <Photo
+            src={review.photo}
+            alt={`${review.name} with their New Home Bully puppy`}
+            fill
+            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            className="object-cover"
+          />
+        </div>
+      )}
+      <div className="p-6 sm:p-7">
+        <Stars rating={review.rating} />
+        <blockquote className="mt-4 whitespace-pre-line text-[1.05rem] leading-relaxed text-cream/90">
+          &ldquo;{review.text}&rdquo;
+        </blockquote>
+        <figcaption className="mt-5 font-display font-bold text-gold-light">{review.name}</figcaption>
+      </div>
+    </figure>
   );
 }
 

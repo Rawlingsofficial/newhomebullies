@@ -20,6 +20,7 @@ export function SiteFooter({ settings }: { settings: Settings }) {
             <li><Link className="hover:text-gold-light" href="/#puppies">Available puppies</Link></li>
             <li><Link className="hover:text-gold-light" href="/#parents">Meet the parents</Link></li>
             <li><Link className="hover:text-gold-light" href="/#families">Happy families</Link></li>
+            <li><Link className="hover:text-gold-light" href="/#reviews">Reviews</Link></li>
             <li><Link className="hover:text-gold-light" href="/blog">Blog</Link></li>
             <li><Link className="hover:text-gold-light" href="/#contact">Contact us</Link></li>
           </ul>

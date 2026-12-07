@@ -3,7 +3,7 @@ import { neon, type NeonQueryFunction } from "@neondatabase/serverless";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { seed } from "./seed";
-import type { Message, Parent, Puppy, Settings, SiteData } from "./types";
+import type { Message, Parent, Puppy, Review, Settings, SiteData } from "./types";
 
 /**
  * Storage for puppies, parents and contact settings.
@@ -29,12 +29,26 @@ function sql() {
   return sqlClient;
 }
 
+/**
+ * CREATE TABLE IF NOT EXISTS can still fail when two processes (e.g. build
+ * workers) create the same table at the same moment. The table exists
+ * either way, so that error is safe to ignore.
+ */
+async function createTable(statement: string) {
+  try {
+    await sql().query(statement);
+  } catch (err) {
+    const code = (err as { code?: string }).code;
+    if (code !== "23505" && code !== "42P07") throw err;
+  }
+}
+
 let schemaReady: Promise<void> | null = null;
 function ensureSchema() {
   if (!schemaReady) {
     schemaReady = (async () => {
       const q = sql();
-      await q.query(`CREATE TABLE IF NOT EXISTS puppies (
+      await createTable(`CREATE TABLE IF NOT EXISTS puppies (
         id text PRIMARY KEY,
         name text NOT NULL DEFAULT '',
         sex text NOT NULL DEFAULT 'male',
@@ -47,7 +61,7 @@ function ensureSchema() {
         sort_order integer NOT NULL DEFAULT 0,
         created_at timestamptz NOT NULL DEFAULT now()
       )`);
-      await q.query(`CREATE TABLE IF NOT EXISTS parents (
+      await createTable(`CREATE TABLE IF NOT EXISTS parents (
         id text PRIMARY KEY,
         name text NOT NULL DEFAULT '',
         sex text NOT NULL DEFAULT 'male',
@@ -57,7 +71,16 @@ function ensureSchema() {
         sort_order integer NOT NULL DEFAULT 0,
         created_at timestamptz NOT NULL DEFAULT now()
       )`);
-      await q.query(`CREATE TABLE IF NOT EXISTS messages (
+      await createTable(`CREATE TABLE IF NOT EXISTS reviews (
+        id text PRIMARY KEY,
+        name text NOT NULL DEFAULT '',
+        photo text NOT NULL DEFAULT '',
+        text text NOT NULL DEFAULT '',
+        rating integer NOT NULL DEFAULT 5,
+        sort_order integer NOT NULL DEFAULT 0,
+        created_at timestamptz NOT NULL DEFAULT now()
+      )`);
+      await createTable(`CREATE TABLE IF NOT EXISTS messages (
         id text PRIMARY KEY,
         intent text NOT NULL DEFAULT 'reserve',
         puppy text NOT NULL DEFAULT '',
@@ -68,7 +91,7 @@ function ensureSchema() {
         message text NOT NULL DEFAULT '',
         created_at timestamptz NOT NULL DEFAULT now()
       )`);
-      await q.query(`CREATE TABLE IF NOT EXISTS settings (
+      await createTable(`CREATE TABLE IF NOT EXISTS settings (
         key text PRIMARY KEY,
         value text NOT NULL DEFAULT ''
       )`);
@@ -115,6 +138,17 @@ const toParent = (r: Row): Parent => ({
   sortOrder: Number(r.sort_order ?? 0),
 });
 
+const clampRating = (n: unknown) => Math.min(5, Math.max(1, Math.round(Number(n) || 5)));
+
+const toReview = (r: Row): Review => ({
+  id: String(r.id),
+  name: String(r.name),
+  photo: String(r.photo),
+  text: String(r.text),
+  rating: clampRating(r.rating),
+  sortOrder: Number(r.sort_order ?? 0),
+});
+
 async function neonSaveParent(p: Parent) {
   await sql().query(
     `INSERT INTO parents (id, name, sex, color, description, photo, sort_order)
@@ -139,9 +173,10 @@ const neonStore = {
   async read(): Promise<SiteData> {
     await ensureSchema();
     const q = sql();
-    const [puppies, parents, settings] = await Promise.all([
+    const [puppies, parents, reviews, settings] = await Promise.all([
       q.query(`SELECT * FROM puppies ORDER BY sort_order, created_at DESC`),
       q.query(`SELECT * FROM parents ORDER BY sort_order, created_at`),
+      q.query(`SELECT * FROM reviews ORDER BY sort_order, created_at DESC`),
       q.query(`SELECT key, value FROM settings`),
     ]);
     const map = Object.fromEntries(
@@ -150,6 +185,7 @@ const neonStore = {
     return {
       puppies: (puppies as Row[]).map(toPuppy),
       parents: (parents as Row[]).map(toParent),
+      reviews: (reviews as Row[]).map(toReview),
       settings: { phone: map.phone ?? "", location: map.location ?? "" },
     };
   },
@@ -177,6 +213,20 @@ const neonStore = {
   async deleteParent(id: string) {
     await ensureSchema();
     await sql().query(`DELETE FROM parents WHERE id = $1`, [id]);
+  },
+  async saveReview(r: Review) {
+    await ensureSchema();
+    await sql().query(
+      `INSERT INTO reviews (id, name, photo, text, rating, sort_order)
+       VALUES ($1, $2, $3, $4, $5, $6)
+       ON CONFLICT (id) DO UPDATE SET name = $2, photo = $3, text = $4,
+         rating = $5, sort_order = $6`,
+      [r.id, r.name, r.photo, r.text, clampRating(r.rating), r.sortOrder],
+    );
+  },
+  async deleteReview(id: string) {
+    await ensureSchema();
+    await sql().query(`DELETE FROM reviews WHERE id = $1`, [id]);
   },
   async saveSettings(s: Settings) {
     await ensureSchema();
@@ -243,8 +293,8 @@ function upsert<T extends { id: string }>(list: T[], item: T) {
 
 const fileStore = {
   async read(): Promise<SiteData> {
-    const { puppies, parents, settings } = await fileRead();
-    return { puppies, parents, settings };
+    const { puppies, parents, reviews, settings } = await fileRead();
+    return { puppies, parents, reviews: reviews ?? [], settings };
   },
   async savePuppy(p: Puppy) {
     const d = await fileRead();
@@ -264,6 +314,17 @@ const fileStore = {
   async deleteParent(id: string) {
     const d = await fileRead();
     d.parents = d.parents.filter((x) => x.id !== id);
+    await fileWrite(d);
+  },
+  async saveReview(r: Review) {
+    const d = await fileRead();
+    d.reviews = d.reviews ?? [];
+    upsert(d.reviews, r);
+    await fileWrite(d);
+  },
+  async deleteReview(id: string) {
+    const d = await fileRead();
+    d.reviews = (d.reviews ?? []).filter((x) => x.id !== id);
     await fileWrite(d);
   },
   async saveSettings(s: Settings) {

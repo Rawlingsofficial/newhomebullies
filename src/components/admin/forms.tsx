@@ -6,11 +6,13 @@ import { useFormStatus } from "react-dom";
 import {
   deleteParent,
   deletePuppy,
+  deleteReview,
   saveParent,
   savePuppy,
+  saveReview,
   saveSettings,
 } from "@/app/admin/actions";
-import type { Parent, Puppy, Settings } from "@/lib/types";
+import type { Parent, Puppy, Review, Settings } from "@/lib/types";
 import { TrashIcon } from "../icons";
 import { Card, Field, FormError, inputClass } from "./fields";
 import { PhotoUploader } from "./PhotoUploader";
@@ -117,6 +119,64 @@ export function ParentForm({ parent }: { parent?: Parent }) {
   );
 }
 
+// ----------------------------------------------------------- Review ---
+
+export function ReviewForm({ review }: { review?: Review }) {
+  const [state, action] = useActionState(saveReview, undefined);
+  const [rating, setRating] = useState(review?.rating ?? 5);
+  return (
+    <form action={action} className="space-y-6">
+      <input type="hidden" name="id" value={review?.id ?? ""} />
+      <input type="hidden" name="rating" value={rating} />
+      <Card>
+        <PhotoUploader label="Customer photo" initial={review?.photo ? [review.photo] : []} max={1} />
+      </Card>
+      <Card className="grid gap-5">
+        <Field label="Customer name">
+          <input name="name" required defaultValue={review?.name} placeholder="e.g. Marcus T., Houston TX" className={inputClass} />
+        </Field>
+        <fieldset>
+          <legend className="text-sm font-medium text-ink">Stars</legend>
+          <div className="mt-2 flex gap-1">
+            {[1, 2, 3, 4, 5].map((n) => (
+              <button
+                key={n}
+                type="button"
+                onClick={() => setRating(n)}
+                aria-label={`${n} star${n > 1 ? "s" : ""}`}
+                aria-pressed={n === rating}
+                className={`rounded-lg p-1 transition-colors focus-visible:outline-2 focus-visible:outline-gold ${
+                  n <= rating ? "text-gold" : "text-line hover:text-gold/50"
+                }`}
+              >
+                <svg viewBox="0 0 20 20" width={34} height={34} aria-hidden>
+                  <path fill="currentColor" d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z" />
+                </svg>
+              </button>
+            ))}
+            <span className="ml-2 self-center text-sm text-muted">{rating} of 5</span>
+          </div>
+        </fieldset>
+        <Field label="Review">
+          <textarea
+            name="text"
+            required
+            rows={6}
+            defaultValue={review?.text}
+            placeholder="What the customer said about their puppy…"
+            className={inputClass}
+          />
+        </Field>
+      </Card>
+      <FormError message={state?.error} />
+      <div className="flex items-center gap-3">
+        <SaveButton>{review ? "Save changes" : "Add review"}</SaveButton>
+        <Link href="/admin" className="btn text-muted hover:text-ink">Cancel</Link>
+      </div>
+    </form>
+  );
+}
+
 // --------------------------------------------------------- Settings ---
 
 export function SettingsForm({ settings }: { settings: Settings }) {
@@ -140,9 +200,11 @@ export function SettingsForm({ settings }: { settings: Settings }) {
 
 // ----------------------------------------------------------- Delete ---
 
-export function DeleteButton({ id, kind, name }: { id: string; kind: "puppy" | "parent"; name: string }) {
+const deleteActions = { puppy: deletePuppy, parent: deleteParent, review: deleteReview };
+
+export function DeleteButton({ id, kind, name }: { id: string; kind: keyof typeof deleteActions; name: string }) {
   const [armed, setArmed] = useState(false);
-  const action = kind === "puppy" ? deletePuppy : deleteParent;
+  const action = deleteActions[kind];
   if (!armed) {
     return (
       <button type="button" onClick={() => setArmed(true)} className="btn text-red-700 hover:bg-red-50">

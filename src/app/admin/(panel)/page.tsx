@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Photo } from "@/components/Photo";
+import { Stars } from "@/components/Stars";
 import { StatusBadge } from "@/components/PuppyCard";
 import { SettingsForm } from "@/components/admin/forms";
 import { Card } from "@/components/admin/fields";
@@ -13,13 +14,14 @@ import { deleteMessage } from "../actions";
 const savedMessages: Record<string, string> = {
   puppy: "Puppy saved. The website is updated.",
   parent: "Parent saved. The website is updated.",
+  review: "Review saved. The website is updated.",
   deleted: "Deleted.",
 };
 
 export default async function AdminHome({ searchParams }: PageProps<"/admin">) {
   await requireAdmin();
   const { saved } = await searchParams;
-  const [{ puppies, parents, settings }, messages] = await Promise.all([
+  const [{ puppies, parents, reviews, settings }, messages] = await Promise.all([
     getSiteDataFresh(),
     store.listMessages().catch(() => []),
   ]);
@@ -83,6 +85,34 @@ export default async function AdminHome({ searchParams }: PageProps<"/admin">) {
             </li>
           ))}
         </ul>
+      </section>
+
+      {/* Reviews */}
+      <section id="reviews">
+        <SectionHead title="Reviews" subtitle="Shown in “Reviews” on the site" href="/admin/reviews/new" action="Add review" />
+        {reviews.length === 0 ? (
+          <Card className="text-center text-muted">
+            No reviews yet. Add a customer&apos;s photo, name, stars and what they said.
+          </Card>
+        ) : (
+          <ul className="grid gap-3">
+            {reviews.map((r) => (
+              <li key={r.id}>
+                <Link
+                  href={`/admin/reviews/${r.id}`}
+                  className="flex items-center gap-4 rounded-2xl border border-line bg-cream p-3 pr-5 transition-colors hover:border-gold"
+                >
+                  <Thumb src={r.photo} />
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate font-display text-lg font-bold">{r.name}</p>
+                    <p className="truncate text-sm text-muted">{r.text}</p>
+                  </div>
+                  <Stars rating={r.rating} className="shrink-0" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
       {/* Messages */}

@@ -10,6 +10,7 @@ const links = [
   { href: "/#puppies", label: "Puppies" },
   { href: "/#parents", label: "Parents" },
   { href: "/#families", label: "Families" },
+  { href: "/#reviews", label: "Reviews" },
   { href: "/blog", label: "Blog" },
   { href: "/#contact", label: "Contact" },
 ];
