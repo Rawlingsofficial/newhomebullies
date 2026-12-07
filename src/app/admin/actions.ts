@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { checkPassword, endSession, requireAdmin, startSession } from "@/lib/auth";
 import { SITE_TAG } from "@/lib/data";
 import { canWrite, store } from "@/lib/db";
-import { deleteImages } from "@/lib/images";
+import { deleteImages, isOwnPhotoUrl } from "@/lib/images";
 import type { Parent, Puppy } from "@/lib/types";
 
 export type FormState = { error?: string; ok?: string } | undefined;
@@ -17,7 +17,7 @@ function photosFrom(fd: FormData): string[] {
   try {
     const list = JSON.parse(String(fd.get("photos") ?? "[]"));
     return Array.isArray(list)
-      ? list.filter((u): u is string => typeof u === "string" && /^\/(api\/img|images)\//.test(u)).slice(0, 20)
+      ? list.filter((u): u is string => typeof u === "string" && isOwnPhotoUrl(u)).slice(0, 20)
       : [];
   } catch {
     return [];

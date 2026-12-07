@@ -1,7 +1,8 @@
 # New Home Bully
 
 American Bully puppy website. Next.js 16 on Netlify, Neon Postgres for data,
-Netlify Blobs for uploaded photos, Resend for contact-form email.
+Neon Object Storage (public-read `uploads` bucket) for photos, Resend for
+contact-form email. Neon services are declared in `neon.ts`.
 
 ## What's in it
 
@@ -21,20 +22,25 @@ npm install
 npm run dev
 ```
 
-Without `DATABASE_URL`, local changes save to `.data/` and the admin password
-is `bully`.
+`neon deploy` writes the Neon database and storage settings to `.env.local`.
+Without them, local changes save to `.data/`. Locally the admin password is
+`bully` until `ADMIN_PASSWORD` is set.
 
 ## Deploy on Netlify
 
 1. Push this folder to GitHub and import it in Netlify (build settings come
    from `netlify.toml`).
 2. In **Site configuration → Environment variables**, add:
-   - `DATABASE_URL`: Neon connection string (tables are created automatically)
+   - `DATABASE_URL`: from `.env.local` (tables are created automatically)
+   - `NEON_STORAGE_ENDPOINT`, `NEON_STORAGE_ACCESS_KEY_ID`,
+     `NEON_STORAGE_SECRET_ACCESS_KEY`, `NEON_STORAGE_REGION`: the values of
+     `AWS_ENDPOINT_URL_S3`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` and
+     `AWS_REGION` in `.env.local`. Use the `NEON_STORAGE_` names on Netlify,
+     because AWS Lambda overrides the `AWS_` ones.
    - `ADMIN_PASSWORD`: the password for `/admin`
    - `SESSION_SECRET`: any long random string
    - `RESEND_API_KEY`: from resend.com (sign up with newhomebullies@gmail.com)
-3. Deploy. Photos uploaded in the admin are stored in Netlify Blobs, so no
-   extra setup is needed for them.
+3. Deploy.
 
 Contact-form messages are always saved in the admin inbox, and also emailed to
 newhomebullies@gmail.com once `RESEND_API_KEY` is set.
