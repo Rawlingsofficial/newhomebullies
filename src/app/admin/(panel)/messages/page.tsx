@@ -16,7 +16,7 @@ export default async function AdminMessages({ searchParams }: PageProps<"/admin/
         subtitle={
           emailConfigured
             ? `Buy and reserve requests from the contact form. Also emailed to ${CONTACT_EMAIL}.`
-            : `Buy and reserve requests from the contact form. Email to ${CONTACT_EMAIL} turns on once RESEND_API_KEY is set.`
+            : `Buy and reserve requests from the contact form. Email to ${CONTACT_EMAIL} is not set up.`
         }
       />
       {messages.length === 0 ? (

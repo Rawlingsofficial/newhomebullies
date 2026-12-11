@@ -1,7 +1,7 @@
 # New Home Bully
 
 American Bully puppy website. Next.js 16 on Netlify, Neon Postgres for data,
-Neon Object Storage (public-read `uploads` bucket) for photos, Resend for
+Neon Object Storage (public-read `uploads` bucket) for photos, FormSubmit for
 contact-form email. Neon services are declared in `neon.ts`.
 
 ## What's in it
@@ -39,8 +39,8 @@ Without them, local changes save to `.data/`. Locally the admin password is
      because AWS Lambda overrides the `AWS_` ones.
    - `ADMIN_PASSWORD`: the password for `/admin`
    - `SESSION_SECRET`: any long random string
-   - `RESEND_API_KEY`: from resend.com (sign up with newhomebullies@gmail.com)
 3. Deploy.
 
 Contact-form messages are always saved in the admin inbox, and also emailed to
-newhomebullies@gmail.com once `RESEND_API_KEY` is set.
+newhomebullies@gmail.com through formsubmit.co (no key needed). The first
+message sends a one-time "Activate Form" email to that inbox: click it once.
