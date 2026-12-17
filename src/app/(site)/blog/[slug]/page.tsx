@@ -30,7 +30,7 @@ export default async function BlogPost({ params }: PageProps<"/blog/[slug]">) {
   return (
     <>
       <header className="grain bg-ink text-cream">
-        <div className="mx-auto max-w-3xl px-5 pb-14 pt-32 sm:px-8 lg:pt-40">
+        <div className="mx-auto max-w-3xl px-5 pb-14 pt-40 sm:px-8 lg:pt-48">
           <Link href="/blog" className="inline-flex items-center gap-2 text-sm text-cream/60 hover:text-gold-light">
             <ArrowLeft width={16} height={16} /> All posts
           </Link>

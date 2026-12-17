@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowRight } from "./icons";
 import { Photo } from "./Photo";
 import { statusLabel } from "@/lib/format";
 import type { Puppy } from "@/lib/types";
@@ -25,7 +26,7 @@ export function PuppyCard({ puppy }: { puppy: Puppy }) {
   return (
     <Link
       href={`/puppies/${puppy.id}`}
-      className="group block overflow-hidden rounded-3xl border border-line bg-white transition-shadow hover:shadow-[0_20px_50px_-20px_rgba(59,38,22,0.45)]"
+      className="group flex flex-col overflow-hidden rounded-3xl border border-line bg-white transition-shadow hover:shadow-[0_20px_50px_-20px_rgba(59,38,22,0.45)]"
     >
       <div className="relative aspect-[4/5] overflow-hidden bg-paper">
         {cover ? (
@@ -43,7 +44,7 @@ export function PuppyCard({ puppy }: { puppy: Puppy }) {
           <StatusBadge status={puppy.status} />
         </div>
       </div>
-      <div className="flex items-end justify-between gap-4 p-6">
+      <div className="flex flex-1 items-end justify-between gap-4 p-6">
         <div className="min-w-0">
           <h3 className="truncate font-display text-2xl font-bold tracking-tight">{puppy.name}</h3>
           <p className="mt-1 truncate text-sm text-muted">{details}</p>
@@ -51,6 +52,12 @@ export function PuppyCard({ puppy }: { puppy: Puppy }) {
         {puppy.price && (
           <p className="shrink-0 font-display text-xl font-bold text-brown-600">{puppy.price}</p>
         )}
+      </div>
+      <div className="px-6 pb-6">
+        <span className="btn btn-dark w-full">
+          {puppy.status === "available" ? "View & Reserve" : "View Details"}
+          <ArrowRight width={16} height={16} />
+        </span>
       </div>
     </Link>
   );

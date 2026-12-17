@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "./icons";
 import { formatDate, readMinutes, type Post } from "@/content/blog";
 
 export function PostCard({ post }: { post: Post }) {
@@ -20,9 +21,14 @@ export function PostCard({ post }: { post: Post }) {
           {post.title}
         </h3>
         <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted">{post.excerpt}</p>
-        <p className="mt-auto pt-5 text-xs text-muted">
-          {formatDate(post.date)} · {readMinutes(post)} min read
-        </p>
+        <div className="mt-auto flex items-center justify-between gap-4 pt-5">
+          <p className="text-xs text-muted">
+            {formatDate(post.date)} · {readMinutes(post)} min read
+          </p>
+          <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-brown-700 group-hover:text-ink">
+            Read More <ArrowRight width={14} height={14} />
+          </span>
+        </div>
       </div>
     </Link>
   );

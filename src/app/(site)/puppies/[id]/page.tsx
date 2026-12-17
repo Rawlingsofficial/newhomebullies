@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/puppies/[id]">) {
 export default function PuppyPage({ params }: PageProps<"/puppies/[id]">) {
   return (
     <>
-      <div className="h-18 bg-ink" />
+      <div className="h-[6.75rem] bg-ink" />
       <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:py-16">
         <Link href="/#puppies" className="inline-flex items-center gap-2 text-sm text-muted hover:text-ink">
           <ArrowLeft width={16} height={16} />

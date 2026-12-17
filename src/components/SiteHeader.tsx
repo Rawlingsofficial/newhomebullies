@@ -7,7 +7,7 @@ import { Logo } from "./Logo";
 import { ArrowRight, CloseIcon, MenuIcon, MessageIcon, PhoneIcon } from "./icons";
 
 const links = [
-  { href: "/#puppies", label: "Puppies" },
+  { href: "/#puppies", label: "Available Puppies" },
   { href: "/#parents", label: "Parents" },
   { href: "/#families", label: "Families" },
   { href: "/#reviews", label: "Reviews" },
@@ -50,7 +50,7 @@ function HeaderView({ phone, phoneHref, onBlog }: Props & { onBlog: boolean }) {
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    const mq = window.matchMedia("(min-width: 768px)");
+    const mq = window.matchMedia("(min-width: 1024px)");
     const onMq = () => mq.matches && setOpen(false);
     window.addEventListener("keydown", onKey);
     mq.addEventListener("change", onMq);
@@ -72,10 +72,26 @@ function HeaderView({ phone, phoneHref, onBlog }: Props & { onBlog: boolean }) {
           : "border-b border-transparent bg-transparent"
       }`}
     >
+      {/* Announcement bar: how to reach us, always in view. */}
+      <div className="h-9 border-b border-line-dark bg-gold text-ink">
+        <div className="mx-auto flex h-full max-w-7xl items-center justify-center gap-x-6 px-5 text-xs font-medium sm:justify-between sm:px-8">
+          <p className="truncate">Home-raised American Bully puppies · Reserve yours today</p>
+          {phoneHref ? (
+            <a href={`tel:${phoneHref}`} className="hidden shrink-0 items-center gap-1.5 underline-offset-2 hover:underline sm:inline-flex">
+              <PhoneIcon width={13} height={13} />
+              Call or text {phone}
+            </a>
+          ) : (
+            <Link href="/#contact" className="hidden shrink-0 underline-offset-2 hover:underline sm:inline">
+              Questions? Send us a message
+            </Link>
+          )}
+        </div>
+      </div>
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 sm:px-8">
         <Logo onClick={close} />
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Main">
+        <nav className="hidden items-center gap-6 lg:flex" aria-label="Main">
           {links.map((l) => {
             const active = l.href === "/blog" && onBlog;
             return (
@@ -94,15 +110,13 @@ function HeaderView({ phone, phoneHref, onBlog }: Props & { onBlog: boolean }) {
         </nav>
 
         <div className="flex items-center gap-2">
-          {phoneHref && (
-            <a href={`tel:${phoneHref}`} className="btn btn-gold hidden !py-2.5 sm:inline-flex">
-              <PhoneIcon width={16} height={16} />
-              {phone}
-            </a>
-          )}
+          <Link href="/#contact" className="btn btn-gold hidden !py-2.5 sm:inline-flex">
+            Reserve a Puppy
+            <ArrowRight width={16} height={16} />
+          </Link>
           <button
             type="button"
-            className="-mr-2 flex h-11 w-11 items-center justify-center rounded-full text-cream md:hidden"
+            className="-mr-2 flex h-11 w-11 items-center justify-center rounded-full text-cream lg:hidden"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -119,7 +133,7 @@ function HeaderView({ phone, phoneHref, onBlog }: Props & { onBlog: boolean }) {
       <div
         id="mobile-menu"
         hidden={!open}
-        className="fixed inset-x-0 bottom-0 top-[4.5rem] z-40 overflow-y-auto overscroll-contain bg-ink md:hidden"
+        className="fixed inset-x-0 bottom-0 top-[6.75rem] z-40 overflow-y-auto overscroll-contain bg-ink lg:hidden"
       >
         <nav className="flex min-h-full flex-col px-5 pb-8 pt-4" aria-label="Mobile">
           <ul>

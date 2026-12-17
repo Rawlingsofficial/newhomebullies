@@ -16,7 +16,7 @@ export default function BlogIndex() {
   return (
     <>
       <section className="grain bg-ink text-cream">
-        <div className="mx-auto max-w-7xl px-5 pb-16 pt-32 sm:px-8 lg:pb-20 lg:pt-40">
+        <div className="mx-auto max-w-7xl px-5 pb-16 pt-40 sm:px-8 lg:pb-20 lg:pt-48">
           <p className="eyebrow">The Bully Blog</p>
           <h1 className="display mt-5 max-w-3xl text-5xl sm:text-7xl">
             Tips, guides and <span className="text-gold-gradient">bully know-how</span>

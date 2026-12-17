@@ -3,11 +3,12 @@ import Link from "next/link";
 import { ContactForm } from "@/components/ContactForm";
 import { Photo } from "@/components/Photo";
 import { PostCard } from "@/components/PostCard";
-import { PuppyCard } from "@/components/PuppyCard";
+import { PuppyGrid } from "@/components/PuppyGrid";
 import { Stars } from "@/components/Stars";
 import { posts } from "@/content/blog";
 import {
   ArrowRight,
+  CheckIcon,
   HeartIcon,
   HomeIcon,
   MailIcon,
@@ -49,32 +50,45 @@ export default async function Home() {
           aria-hidden
           className="pointer-events-none absolute -bottom-60 -left-40 h-[30rem] w-[30rem] rounded-full bg-gold/10 blur-3xl"
         />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 pb-20 pt-32 sm:px-8 lg:grid-cols-[1.1fr_1fr] lg:pb-24 lg:pt-32">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 pb-20 pt-40 sm:px-8 lg:grid-cols-[1.1fr_1fr] lg:pb-24 lg:pt-40">
           <div>
-            <p className="eyebrow">American Bully Puppies</p>
-            <h1 className="display mt-6 text-[clamp(3rem,6.4vw,5.6rem)]">
-              Built thick.
+            <p className="eyebrow">Built thick. Raised right.</p>
+            <h1 className="display mt-6 text-[clamp(2.8rem,6vw,5.2rem)]">
+              American Bully
               <br />
-              <span className="text-gold-gradient">Raised right.</span>
+              <span className="text-gold-gradient">Puppies for Sale</span>
             </h1>
             <p className="mt-7 max-w-lg text-lg leading-relaxed text-cream/70">
               Big heads, big bone and even bigger hearts. Our puppies are raised in our home
               with love and attention, and they&apos;re ready to join yours.
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
-              <Link href="#puppies" className="btn btn-gold">
-                See available puppies
+              <Link href="/#puppies" className="btn btn-gold">
+                See Available Puppies
                 <ArrowRight width={16} height={16} />
               </Link>
-              {tel && (
-                <a href={`sms:${tel}`} className="btn btn-ghost-dark">
-                  <MessageIcon width={16} height={16} />
-                  Text us
+              {tel ? (
+                <a href={`tel:${tel}`} className="btn btn-ghost-dark">
+                  <PhoneIcon width={16} height={16} />
+                  Call / Text {settings.phone}
                 </a>
+              ) : (
+                <Link href="/#contact" className="btn btn-ghost-dark">
+                  <MessageIcon width={16} height={16} />
+                  Ask About Upcoming Litters
+                </Link>
               )}
             </div>
+            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-cream/75">
+              {["Raised in our home", "Handled every day", "Support after pickup"].map((t) => (
+                <li key={t} className="flex items-center gap-2">
+                  <CheckIcon width={16} height={16} className="text-gold" />
+                  {t}
+                </li>
+              ))}
+            </ul>
             {availableCount > 0 && (
-              <p className="mt-8 inline-flex items-center gap-2.5 rounded-full border border-line-dark px-4 py-2 text-sm text-cream/80">
+              <p className="mt-6 inline-flex items-center gap-2.5 rounded-full border border-gold/50 bg-gold/10 px-5 py-2.5 text-base font-semibold text-cream">
                 <span className="relative flex h-2 w-2">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-gold" />
@@ -131,7 +145,7 @@ export default async function Home() {
             {
               icon: HeartIcon,
               title: "Here after pickup",
-              text: "Questions about food, training or settling in? Just call.",
+              text: "Questions about food, training or settling in? We're a call or text away.",
             },
           ].map(({ icon: Icon, title, text }) => (
             <div key={title} className="flex gap-4 bg-brown-900 px-6 py-8 sm:px-8">
@@ -145,27 +159,49 @@ export default async function Home() {
             </div>
           ))}
         </div>
+        <div className="border-t border-line-dark">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-6 gap-y-3 px-5 py-5 text-sm sm:px-8">
+            <span className="text-cream/70">Have a question before you reserve?</span>
+            {tel ? (
+              <a href={`tel:${tel}`} className="inline-flex items-center gap-2 font-semibold text-gold-light hover:text-gold">
+                <PhoneIcon width={16} height={16} />
+                Call or text {settings.phone}
+              </a>
+            ) : (
+              <Link href="/#contact" className="inline-flex items-center gap-2 font-semibold text-gold-light hover:text-gold">
+                Contact us <ArrowRight width={16} height={16} />
+              </Link>
+            )}
+          </div>
+        </div>
       </section>
 
       {/* -------------------------------------------------- Puppies */}
       <section id="puppies" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p className="eyebrow !text-brown-600">Available now</p>
-            <h2 className="display mt-4 text-5xl sm:text-6xl">Meet the puppies</h2>
-          </div>
-          <p className="max-w-md text-muted">
-            Tap a puppy to see more photos and details. When you find the one, give us a call
-            or send a text to set up a visit.
+        <div className="max-w-2xl">
+          <p className="eyebrow !text-brown-600">Available now</p>
+          <h2 className="display mt-4 text-5xl sm:text-6xl">Meet The Puppies</h2>
+          <p className="mt-5 text-lg text-muted">
+            Tap a puppy to see more photos and details. When you find the one, reserve it or
+            give us a call to set up a visit.
           </p>
         </div>
 
         {listed.length > 0 ? (
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {listed.map((p) => (
-              <PuppyCard key={p.id} puppy={p} />
-            ))}
-          </div>
+          <>
+            <PuppyGrid puppies={listed} />
+            <div className="mt-12 flex flex-wrap justify-center gap-3">
+              <Link href="/#contact" className="btn btn-dark">
+                Reserve a Puppy <ArrowRight width={16} height={16} />
+              </Link>
+              {tel && (
+                <a href={`tel:${tel}`} className="btn border border-line text-ink hover:border-ink">
+                  <PhoneIcon width={16} height={16} />
+                  Call / Text Us
+                </a>
+              )}
+            </div>
+          </>
         ) : (
           <div className="mt-14 grid overflow-hidden rounded-[2rem] bg-ink text-cream md:grid-cols-2">
             <div className="relative min-h-72">
@@ -195,7 +231,7 @@ export default async function Home() {
         <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
           <div className="max-w-2xl">
             <p className="eyebrow">The bloodline</p>
-            <h2 className="display mt-4 text-5xl sm:text-6xl">Meet the parents</h2>
+            <h2 className="display mt-4 text-5xl sm:text-6xl">Meet The Parents</h2>
             <p className="mt-5 text-lg text-cream/65">
               Great puppies start with great parents. These are the dogs behind every litter.
             </p>
@@ -204,6 +240,17 @@ export default async function Home() {
             {parents.map((p) => (
               <ParentCard key={p.id} parent={p} />
             ))}
+          </div>
+          <div className="mt-12 flex flex-wrap justify-center gap-3">
+            <Link href="/#puppies" className="btn btn-gold">
+              See Available Puppies <ArrowRight width={16} height={16} />
+            </Link>
+            {tel && (
+              <a href={`tel:${tel}`} className="btn btn-ghost-dark">
+                <PhoneIcon width={16} height={16} />
+                Call / Text Us
+              </a>
+            )}
           </div>
         </div>
       </section>
@@ -219,19 +266,41 @@ export default async function Home() {
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-cover"
             />
+            <span className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full bg-gold px-4 py-1.5 text-sm font-semibold text-ink">
+              <HomeIcon width={16} height={16} />
+              Home-Raised
+            </span>
           </div>
           <div>
             <p className="eyebrow !text-brown-600">From day one</p>
-            <h2 className="display mt-4 text-5xl">Every pup starts here</h2>
+            <h2 className="display mt-4 text-5xl">Every Pup Starts Here</h2>
             <p className="mt-6 text-lg leading-relaxed text-muted">
               Our puppies are born and raised right here with us. They&apos;re handled every day,
               grow up around family, and get the attention they need before they head to their
               new home.
             </p>
-            <Link href="#contact" className="btn btn-dark mt-8">
-              Ask about the next litter
-              <ArrowRight width={16} height={16} />
-            </Link>
+            <ul className="mt-6 space-y-3">
+              {[
+                "Born and raised in our home",
+                "Handled every day",
+                "Grow up around family and everyday noise",
+                "Support with food, training and settling in after pickup",
+              ].map((t) => (
+                <li key={t} className="flex items-start gap-3">
+                  <CheckIcon width={20} height={20} className="mt-0.5 shrink-0 text-brown-600" />
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/#contact" className="btn btn-dark">
+                Ask About The Next Litter
+                <ArrowRight width={16} height={16} />
+              </Link>
+              <Link href="/#puppies" className="btn border border-line text-ink hover:border-ink">
+                See Available Puppies
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -240,9 +309,10 @@ export default async function Home() {
       <section id="families" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
         <div className="mx-auto max-w-2xl text-center">
           <p className="eyebrow !text-brown-600">Happy families</p>
-          <h2 className="display mt-4 text-5xl sm:text-6xl">Welcome to the family</h2>
+          <h2 className="display mt-4 text-5xl sm:text-6xl">Welcome To The Family</h2>
           <p className="mt-5 text-lg text-muted">
-            A few of the folks who&apos;ve taken a New Home Bully home.
+            A few of the families who&apos;ve taken a New Home Bully home. Your family could be
+            next.
           </p>
         </div>
         <div className="mt-14 columns-1 gap-5 sm:columns-2 lg:columns-3">
@@ -259,6 +329,14 @@ export default async function Home() {
             </div>
           ))}
         </div>
+        <div className="mt-12 flex flex-wrap justify-center gap-3">
+          <Link href="/#puppies" className="btn btn-dark">
+            See Available Puppies <ArrowRight width={16} height={16} />
+          </Link>
+          <Link href="/#contact" className="btn border border-line text-ink hover:border-ink">
+            Join The Family
+          </Link>
+        </div>
       </section>
 
       {/* -------------------------------------------------- Reviews */}
@@ -267,7 +345,7 @@ export default async function Home() {
           <div className="mx-auto max-w-2xl text-center">
             <p className="eyebrow">Reviews</p>
             <h2 className="display mt-4 text-5xl sm:text-6xl">
-              What owners <span className="text-gold-gradient">say</span>
+              What Owners <span className="text-gold-gradient">Say</span>
             </h2>
             {reviews.length > 0 ? (
               <div className="mt-6 flex flex-col items-center gap-2">
@@ -294,25 +372,46 @@ export default async function Home() {
               ))}
             </div>
           )}
+          <div className="mt-12 flex flex-wrap justify-center gap-3">
+            <Link href="/#puppies" className="btn btn-gold">
+              See Available Puppies <ArrowRight width={16} height={16} />
+            </Link>
+            {tel && (
+              <a href={`tel:${tel}`} className="btn btn-ghost-dark">
+                <PhoneIcon width={16} height={16} />
+                Call / Text {settings.phone}
+              </a>
+            )}
+            <a
+              href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("My New Home Bully review")}`}
+              className="btn btn-ghost-dark"
+            >
+              Write a Review
+            </a>
+          </div>
         </div>
       </section>
 
       {/* ----------------------------------------------------- Blog */}
       <section className="border-t border-line bg-paper">
         <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <p className="eyebrow !text-brown-600">From the blog</p>
-              <h2 className="display mt-4 text-5xl">Bully know-how</h2>
-            </div>
-            <Link href="/blog" className="btn btn-dark">
-              All posts <ArrowRight width={16} height={16} />
-            </Link>
+          <div className="max-w-2xl">
+            <p className="eyebrow !text-brown-600">From the blog</p>
+            <h2 className="display mt-4 text-5xl">Bully Know-How</h2>
+            <p className="mt-5 text-lg text-muted">
+              Tips on feeding, training and caring for your American Bully, from our home to
+              yours.
+            </p>
           </div>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {posts.slice(0, 3).map((p) => (
               <PostCard key={p.slug} post={p} />
             ))}
+          </div>
+          <div className="mt-12 flex justify-center">
+            <Link href="/blog" className="btn btn-dark">
+              View All Posts <ArrowRight width={16} height={16} />
+            </Link>
           </div>
         </div>
       </section>
@@ -375,6 +474,12 @@ function ParentCard({ parent }: { parent: Parent }) {
         {parent.description && (
           <p className="mt-4 leading-relaxed text-cream/65">{parent.description}</p>
         )}
+        <Link
+          href="/#puppies"
+          className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-gold-light hover:text-gold"
+        >
+          See puppies from {parent.name} <ArrowRight width={16} height={16} />
+        </Link>
       </div>
     </article>
   );
@@ -455,6 +560,30 @@ function ContactSection({ settings, tel }: { settings: Settings; tel: string }) 
 
         <ContactForm />
       </div>
+      {settings.location && (
+        <div className="relative mx-auto max-w-7xl px-5 pb-24 sm:px-8 lg:pb-32">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="eyebrow">Find us</p>
+              <h3 className="display mt-3 text-4xl">Visit Us</h3>
+              <p className="mt-2 text-cream/65">{settings.location}</p>
+            </div>
+            <a href={mapsHref(settings.location)} target="_blank" rel="noreferrer" className="btn btn-gold">
+              <PinIcon width={16} height={16} />
+              Get Directions
+            </a>
+          </div>
+          <div className="mt-8 overflow-hidden rounded-[2rem] border border-line-dark">
+            <iframe
+              title={`Map of ${settings.location}`}
+              src={`https://www.google.com/maps?q=${encodeURIComponent(settings.location)}&output=embed`}
+              className="block h-80 w-full sm:h-96"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
+        </div>
+      )}
     </section>
   );
 }
