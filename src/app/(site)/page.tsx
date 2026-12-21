@@ -34,7 +34,9 @@ const families = [
 
 export default async function Home() {
   const { puppies, parents, reviews, settings } = await getSiteData();
-  const listed = puppies.filter((p) => p.status !== "sold");
+  // Every puppy stays on the site whatever its status: available first, then reserved, then sold.
+  const rank = { available: 0, reserved: 1, sold: 2 } as const;
+  const listed = [...puppies].sort((a, b) => rank[a.status] - rank[b.status]);
   const availableCount = puppies.filter((p) => p.status === "available").length;
   const tel = phoneHref(settings.phone);
 

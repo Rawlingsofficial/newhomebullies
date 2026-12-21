@@ -11,7 +11,7 @@ export default async function AdminPuppies({ searchParams }: PageProps<"/admin/p
   return (
     <div>
       <SavedBanner saved={saved} />
-      <PageHead title="Puppies" subtitle={`${puppies.length} total. Sold puppies are hidden from the site.`} href="/admin/puppies/new" action="Add puppy" />
+      <PageHead title="Puppies" subtitle={`${puppies.length} total. Every puppy stays on the site with its status badge until you delete it.`} href="/admin/puppies/new" action="Add puppy" />
       {puppies.length === 0 ? (
         <Card className="text-center text-muted">No puppies yet. Add one and it shows up on the site right away.</Card>
       ) : (

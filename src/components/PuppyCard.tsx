@@ -7,12 +7,13 @@ import type { Puppy } from "@/lib/types";
 export function StatusBadge({ status }: { status: Puppy["status"] }) {
   const style =
     status === "available"
-      ? "bg-gold text-ink"
+      ? "bg-green-600 text-white"
       : status === "reserved"
-        ? "bg-brown-700 text-cream"
-        : "bg-ink text-cream/70";
+        ? "bg-yellow-400 text-ink"
+        : "bg-red-600 text-white";
   return (
-    <span className={`rounded-full px-3 py-1 font-mono text-[0.68rem] font-medium uppercase tracking-widest ${style}`}>
+    <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[0.68rem] font-medium uppercase tracking-widest shadow-sm ${style}`}>
+      <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-current" />
       {statusLabel[status]}
     </span>
   );

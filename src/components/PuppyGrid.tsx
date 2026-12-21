@@ -13,6 +13,9 @@ export function PuppyGrid({ puppies }: { puppies: Puppy[] }) {
     { key: "all", label: "All Puppies", match: () => true },
     { key: "female", label: "Female Puppies", match: (p) => p.sex === "female" },
     { key: "male", label: "Male Puppies", match: (p) => p.sex === "male" },
+    { key: "available", label: "Available", match: (p) => p.status === "available" },
+    { key: "reserved", label: "Reserved", match: (p) => p.status === "reserved" },
+    { key: "sold", label: "Sold", match: (p) => p.status === "sold" },
     ...colors.map((c) => ({ key: `color:${c}`, label: c, match: (p: Puppy) => p.color.trim() === c })),
   ];
   const filters = all.filter((f) => f.key === "all" || puppies.some(f.match));

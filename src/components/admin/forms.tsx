@@ -51,7 +51,7 @@ export function PuppyForm({ puppy }: { puppy?: Puppy }) {
           <select name="status" defaultValue={puppy?.status ?? "available"} className={inputClass}>
             <option value="available">Available</option>
             <option value="reserved">Reserved</option>
-            <option value="sold">Sold (hidden from the site)</option>
+            <option value="sold">Sold</option>
           </select>
         </Field>
         <Field label="Color">
