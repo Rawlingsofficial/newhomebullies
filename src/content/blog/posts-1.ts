@@ -52,9 +52,9 @@ Not sure which is right for you? Give us a call. We're happy to talk through it 
   },
   {
     slug: "how-to-choose-an-american-bully-breeder",
-    title: "How to Choose an American Bully Breeder (and Red Flags to Avoid)",
+    title: "How to Choose an American Bully Breeder",
     excerpt:
-      "A great puppy starts with a great breeder. These are the questions to ask, what to look for in person, and the warning signs that should make you walk away.",
+      "A great puppy starts with a great breeder. These are the questions to ask and what to look for in person.",
     date: "2026-11-25",
     category: "Buying Guide",
     image: "/images/ghost-1.jpg",
@@ -74,15 +74,6 @@ Buying a puppy is a 10 to 13 year commitment, so the breeder you choose matters 
 ## What to look for in person
 
 Puppies should look clean, bright-eyed and curious. The area they live in should be clean and safe. Mom may be protective, which is normal, but she shouldn't be fearful or aggressive with people. Watch how the breeder handles the dogs: relaxed, gentle and confident is what you want to see.
-
-## Red flags
-
-- The breeder won't let you see where the puppies are raised, or always wants to meet in a parking lot with no explanation.
-- There are no records of vet care, vaccines or deworming.
-- Puppies are offered before 8 weeks of age.
-- The breeder pressures you to pay right away, or only takes untraceable payment for a puppy you've never seen on a video call or in person.
-- Photos look like they were taken from other websites. A quick reverse image search can catch this.
-- They can't answer basic questions about the parents.
 
 ## Watch out for scams
 
