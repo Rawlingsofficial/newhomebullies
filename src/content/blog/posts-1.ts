@@ -75,10 +75,6 @@ Buying a puppy is a 10 to 13 year commitment, so the breeder you choose matters 
 
 Puppies should look clean, bright-eyed and curious. The area they live in should be clean and safe. Mom may be protective, which is normal, but she shouldn't be fearful or aggressive with people. Watch how the breeder handles the dogs: relaxed, gentle and confident is what you want to see.
 
-## Watch out for scams
-
-Puppy scams are common online. Be careful with any seller who refuses a video call, has prices far below everyone else, or asks for extra "shipping insurance" or "crate fees" after you've paid. If something feels off, trust your gut.
-
 We welcome questions and visits. Reach out any time and we'll walk you through our dogs, our puppies and how we raise them.
 `,
   },
